@@ -87,9 +87,9 @@ export function TopHero() {
             className="mt-6 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]"
             style={reduce ? undefined : { opacity: 0 }}
           >
-            One Group. Multiple Businesses.
+            Trusted Ventures.
             <span className="mt-1 block text-accent">
-              Endless Possibilities.
+              Delivered with Excellence.
             </span>
           </h1>
 

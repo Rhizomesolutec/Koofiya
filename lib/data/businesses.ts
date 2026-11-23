@@ -105,8 +105,9 @@ export const businesses: Business[] = [
     heroHeadline: "Nature's goodness, delivered with care.",
     heroDescription:
       "Explore our honey offering and place orders through a simple WhatsApp flow — no complicated checkout, just clear product details and direct confirmation.",
-    image: "/images/honey-card-v4.jpg",
-    imageAlt: "Natural honey jar with wooden dipper — Koofiya Dry Fruits",
+    image: "/images/businesses/dry-fruits-clean.jpg",
+    imageAlt:
+      "Glass jar of mixed dry fruits and raw golden honey with wooden dipper — Koofiya Dry Fruits",
     gallery: [
       {
         src: "/images/honey-jar-clean-bg.jpg",
@@ -167,13 +168,13 @@ export const businesses: Business[] = [
     heroHeadline: "Security that watches over what matters.",
     heroDescription:
       "Request CCTV installation, discuss camera requirements and start a service enquiry for your home, shop or workplace.",
-    image: "/images/businesses/cctv-service-installation.jpg",
+    image: "/images/businesses/CCTV.jpeg",
     imageAlt:
-      "Modern white dome CCTV security camera with neat conduit mounted on a residential building",
+      "Modern residential CCTV security cameras, NVR and live monitoring setup",
     gallery: [
       {
-        src: "/images/businesses/cctv-service-installation.jpg",
-        alt: "Clean residential building dome CCTV camera installation with weatherproof conduit",
+        src: "/images/businesses/CCTV.jpeg",
+        alt: "Complete residential CCTV camera and live monitoring installation",
       },
       {
         src: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1200&q=80",
