@@ -55,7 +55,7 @@ export function BusinessShowcase({ business }: BusinessShowcaseProps) {
                 alt={business.imageAlt}
                 fill
                 priority
-                quality={90}
+                quality={80}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"
               />
@@ -137,9 +137,9 @@ export function BusinessShowcase({ business }: BusinessShowcaseProps) {
                       src={image.src}
                       alt={image.alt}
                       fill
-                      quality={90}
+                      quality={80}
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                   <figcaption className="border-b border-border pt-3 pb-4 text-sm text-muted">

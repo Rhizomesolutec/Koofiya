@@ -24,19 +24,18 @@ async function ContactFormSection({
 }
 
 export default function ContactPage({ searchParams }: PageProps<"/contact">) {
-  const email = siteConfig.contact.email || siteConfig.contact.emailPlaceholder;
-  const phone = siteConfig.contact.phone || siteConfig.contact.phonePlaceholder;
-  const address =
-    siteConfig.contact.address || siteConfig.contact.addressPlaceholder;
+  const email = siteConfig.contact.email;
+  const phone = siteConfig.contact.phone;
+  const address = siteConfig.contact.address;
 
   return (
-    <section className="py-16 lg:py-24">
-      <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <section className="py-12 sm:py-16 lg:py-24">
+      <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
             Contact
           </p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
             Let&apos;s start a conversation.
           </h1>
           <p className="mt-5 text-base leading-relaxed text-muted">
@@ -45,46 +44,42 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
             replies.
           </p>
 
-          <dl className="mt-10 space-y-5 border-t border-border pt-8">
-            <div>
-              <dt className="text-xs uppercase tracking-[0.14em] text-accent">
-                Email
-              </dt>
-              <dd
-                className={`mt-1 text-sm ${siteConfig.contact.email ? "text-foreground" : "italic text-muted"}`}
-              >
-                {siteConfig.contact.email ? (
-                  <a
-                    href={`mailto:${siteConfig.contact.email}`}
-                    className="hover:underline"
-                  >
+          <dl className="mt-8 space-y-5 border-t border-border pt-7 sm:mt-10 sm:pt-8">
+            {email ? (
+              <div>
+                <dt className="text-xs uppercase tracking-[0.14em] text-accent">
+                  Email
+                </dt>
+                <dd className="mt-1 text-sm text-foreground">
+                  <a href={`mailto:${email}`} className="hover:underline">
                     {email}
                   </a>
-                ) : (
-                  email
-                )}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-[0.14em] text-accent">
-                Phone
-              </dt>
-              <dd
-                className={`mt-1 text-sm ${siteConfig.contact.phone ? "text-foreground" : "italic text-muted"}`}
-              >
-                {phone}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-[0.14em] text-accent">
-                Address
-              </dt>
-              <dd
-                className={`mt-1 text-sm ${siteConfig.contact.address ? "text-foreground" : "italic text-muted"}`}
-              >
-                {address}
-              </dd>
-            </div>
+                </dd>
+              </div>
+            ) : null}
+            {phone ? (
+              <div>
+                <dt className="text-xs uppercase tracking-[0.14em] text-accent">
+                  Phone
+                </dt>
+                <dd className="mt-1 text-sm text-foreground">
+                  <a
+                    href={`tel:${phone.replace(/\s/g, "")}`}
+                    className="hover:underline"
+                  >
+                    {phone}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
+            {address ? (
+              <div>
+                <dt className="text-xs uppercase tracking-[0.14em] text-accent">
+                  Address
+                </dt>
+                <dd className="mt-1 text-sm text-foreground">{address}</dd>
+              </div>
+            ) : null}
           </dl>
         </Reveal>
 

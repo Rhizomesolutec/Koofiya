@@ -29,8 +29,8 @@ export function BusinessCard({ business }: BusinessCardProps) {
           alt={business.imageAlt}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          quality={90}
-          className={`object-cover ${objectPos} transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.04]`}
+          quality={80}
+          className={`object-cover ${objectPos} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
         />
       </Link>
 

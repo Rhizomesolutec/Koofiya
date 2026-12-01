@@ -18,18 +18,15 @@ function displayContact(
 }
 
 export function Footer() {
-  const email = displayContact(
-    siteConfig.contact.email,
-    siteConfig.contact.emailPlaceholder,
-  );
-  const phone = displayContact(
-    siteConfig.contact.phone,
-    siteConfig.contact.phonePlaceholder,
-  );
-  const address = displayContact(
-    siteConfig.contact.address,
-    siteConfig.contact.addressPlaceholder,
-  );
+  const email = siteConfig.contact.email
+    ? displayContact(siteConfig.contact.email, "")
+    : null;
+  const phone = siteConfig.contact.phone
+    ? displayContact(siteConfig.contact.phone, "")
+    : null;
+  const address = siteConfig.contact.address
+    ? displayContact(siteConfig.contact.address, "")
+    : null;
 
   const socialEntries = Object.entries(siteConfig.social).filter(
     ([, url]) => Boolean(url),
@@ -98,35 +95,39 @@ export function Footer() {
                 Contact
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-muted">
-                <li>
-                  {email.href ? (
-                    <a
-                      href={email.href}
-                      className="transition-colors hover:text-foreground"
-                    >
-                      {email.text}
-                    </a>
-                  ) : (
-                    <span className="italic">{email.text}</span>
-                  )}
-                </li>
-                <li>
-                  {phone.href ? (
-                    <a
-                      href={phone.href}
-                      className="transition-colors hover:text-foreground"
-                    >
-                      {phone.text}
-                    </a>
-                  ) : (
-                    <span className="italic">{phone.text}</span>
-                  )}
-                </li>
-                <li>
-                  <span className={!address.href ? "italic" : undefined}>
-                    {address.text}
-                  </span>
-                </li>
+                {email ? (
+                  <li>
+                    {email.href ? (
+                      <a
+                        href={email.href}
+                        className="transition-colors hover:text-foreground"
+                      >
+                        {email.text}
+                      </a>
+                    ) : (
+                      <span>{email.text}</span>
+                    )}
+                  </li>
+                ) : null}
+                {phone ? (
+                  <li>
+                    {phone.href ? (
+                      <a
+                        href={phone.href}
+                        className="transition-colors hover:text-foreground"
+                      >
+                        {phone.text}
+                      </a>
+                    ) : (
+                      <span>{phone.text}</span>
+                    )}
+                  </li>
+                ) : null}
+                {address ? (
+                  <li>
+                    <span>{address.text}</span>
+                  </li>
+                ) : null}
               </ul>
 
               {socialEntries.length > 0 ? (
@@ -144,11 +145,7 @@ export function Footer() {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <p className="mt-5 text-xs italic text-muted">
-                  [Social links — configure when available]
-                </p>
-              )}
+              ) : null}
             </div>
           </div>
         </div>
