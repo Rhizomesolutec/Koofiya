@@ -13,16 +13,32 @@ export const siteConfig = {
     /** Digits only with country code — used for WhatsApp click-to-chat */
     whatsappNumber:
       process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919497273333",
-    address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS ?? "",
+    address:
+      process.env.NEXT_PUBLIC_CONTACT_ADDRESS ??
+      "Koofiya Group\nNadapuram, Kozhikode Dist.\nPin - 673502, Kerala, India",
     emailPlaceholder: "[Add contact email]",
     phonePlaceholder: "[Add contact phone]",
     addressPlaceholder: "[Add registered address]",
   },
   social: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "",
+    instagram:
+      process.env.NEXT_PUBLIC_INSTAGRAM_URL ??
+      "https://www.instagram.com/koofiya_holidays?igsh=ajB6MjI2c3VlMmpl",
+    facebook:
+      process.env.NEXT_PUBLIC_FACEBOOK_URL ??
+      "https://www.facebook.com/share/1EeJi2fJxt/",
+    whatsappChannel:
+      process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL ??
+      "https://whatsapp.com/channel/0029VbDYID3DTkJwqzwejL14",
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
-    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL ?? "",
     twitter: process.env.NEXT_PUBLIC_TWITTER_URL ?? "",
+  },
+  socialLabels: {
+    instagram: "Instagram",
+    facebook: "Facebook",
+    whatsappChannel: "WhatsApp Channel",
+    linkedin: "LinkedIn",
+    twitter: "Twitter",
   },
   nav: [
     { label: "Home", href: "/" },

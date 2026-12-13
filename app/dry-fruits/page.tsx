@@ -3,11 +3,13 @@ import { HoneyShop } from "@/components/dry-fruits/HoneyShop";
 import { honeyProduct } from "@/lib/data/product";
 
 export const metadata: Metadata = {
-  title: "Honey — Koofiya Dry Fruits",
-  description: honeyProduct.description,
+  title: "Pure Honey & Mixed Fruit Honey — Koofiya Dry Fruits",
+  description:
+    "Order Pure Honey and Mixed Fruit Honey from Koofiya Dry Fruits directly via WhatsApp.",
   openGraph: {
-    title: `${honeyProduct.tagline} | Koofiya Dry Fruits`,
-    description: honeyProduct.description,
+    title: "Pure Honey & Mixed Fruit Honey | Koofiya Dry Fruits",
+    description:
+      "Order Pure Honey and Mixed Fruit Honey from Koofiya Dry Fruits directly via WhatsApp.",
     images: [
       { url: honeyProduct.images[0].src, alt: honeyProduct.images[0].alt },
     ],

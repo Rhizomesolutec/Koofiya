@@ -99,39 +99,44 @@ export const businesses: Business[] = [
     industry: "Food & E-commerce",
     market: "India",
     summary:
-      "Premium honey, carefully presented for everyday enjoyment — order directly via WhatsApp.",
+      "Pure Honey and Mixed Fruit Honey, carefully presented for everyday enjoyment — order directly via WhatsApp.",
     description:
-      "Koofiya Dry Fruits currently focuses on honey — a single, thoughtfully presented product experience designed for customers who value quality and straightforward ordering.",
+      "Koofiya Dry Fruits brings you two signature natural offerings — Pure Honey and Mixed Fruit Honey — thoughtfully presented for customers who value quality and straightforward WhatsApp ordering.",
     heroHeadline: "Nature's goodness, delivered with care.",
     heroDescription:
-      "Explore our honey offering and place orders through a simple WhatsApp flow — no complicated checkout, just clear product details and direct confirmation.",
+      "Explore our Pure Honey and Mixed Fruit Honey and place orders through a simple WhatsApp flow — clear product details and direct confirmation.",
     image: "/images/businesses/dry-fruits-clean.jpg",
     imageAlt:
       "Glass jar of mixed dry fruits and raw golden honey with wooden dipper — Koofiya Dry Fruits",
     gallery: [
       {
+        src: "/images/honey-card-v4.jpg",
+        alt: "Pure golden honey jar with wooden dipper",
+      },
+      {
+        src: "/images/businesses/dry-fruits-clean.jpg",
+        alt: "Mixed Fruit Honey jar packed with dry fruits and golden honey",
+      },
+      {
         src: "/images/honey-jar-clean-bg.jpg",
         alt: "Koofiya branded honey jar",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=1200&q=80",
-        alt: "Honey jar with honeycomb texture",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=1200&q=80",
-        alt: "Honey on a rustic wooden surface",
       },
     ],
     offerings: [
       {
-        title: "Premium Honey",
+        title: "Pure Honey",
         description:
-          "A dedicated honey product experience with clear details and configurable variants as they become available.",
+          "Natural, golden raw honey carefully packed for everyday use — available in 250 g, 500 g and 1 kg jars.",
+      },
+      {
+        title: "Mixed Fruit Honey",
+        description:
+          "Rich natural honey infused with handpicked dry fruits and nuts — wholesome, flavourful and ready to enjoy.",
       },
       {
         title: "WhatsApp Ordering",
         description:
-          "Select quantity, share delivery details and send a formatted order message directly on WhatsApp.",
+          "Select your product, pack size and quantity, then send a formatted order message directly on WhatsApp.",
       },
       {
         title: "India Delivery Enquiries",
@@ -141,9 +146,9 @@ export const businesses: Business[] = [
     ],
     whyChoose: [
       {
-        title: "Focused product offering",
+        title: "Two focused signature products",
         description:
-          "We currently sell honey only — so the experience stays clear, premium and easy to navigate.",
+          "Pure Honey and Mixed Fruit Honey — keeping our catalogue clear, carefully curated and easy to order.",
       },
       {
         title: "Direct communication",
@@ -151,7 +156,7 @@ export const businesses: Business[] = [
           "Orders go straight to the business on WhatsApp, with confirmation before fulfilment.",
       },
     ],
-    ctaLabel: "Shop Honey",
+    ctaLabel: "Shop Products",
     ctaHref: "/dry-fruits",
     shopHref: "/dry-fruits",
   },

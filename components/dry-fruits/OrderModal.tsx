@@ -5,6 +5,7 @@ import {
   formatInr,
   honeyProduct,
   lineTotalInr,
+  type HoneyProduct,
   type ProductVariant,
 } from "@/lib/data/product";
 import {
@@ -25,6 +26,7 @@ type OrderModalProps = {
   onClose: () => void;
   quantity: number;
   variant: ProductVariant;
+  product?: HoneyProduct;
 };
 
 type FormState = {
@@ -52,6 +54,7 @@ export function OrderModal({
   onClose,
   quantity,
   variant,
+  product = honeyProduct,
 }: OrderModalProps) {
   const titleId = useId();
   const [form, setForm] = useState<FormState>(empty);
@@ -102,7 +105,7 @@ export function OrderModal({
     setHint("");
     if (!validate()) return;
 
-    if (!isWhatsAppConfigured(honeyProduct.whatsappNumber)) {
+    if (!isWhatsAppConfigured(product.whatsappNumber)) {
       setStatus("hint");
       setHint(
         "WhatsApp number is not configured yet. Set NEXT_PUBLIC_WHATSAPP_NUMBER (digits with country code, e.g. 9198XXXXXXXX) and try again.",
@@ -111,7 +114,7 @@ export function OrderModal({
     }
 
     setStatus("opening");
-    const message = buildHoneyOrderMessage(honeyProduct, {
+    const message = buildHoneyOrderMessage(product, {
       customerName: form.customerName.trim(),
       phone: normalizeIndianMobile(form.phone),
       address: form.address.trim(),
@@ -123,11 +126,11 @@ export function OrderModal({
       variant,
     });
 
-    const url = buildWhatsAppUrl(honeyProduct.whatsappNumber, message);
+    const url = buildWhatsAppUrl(product.whatsappNumber, message);
     window.open(url, "_blank", "noopener,noreferrer");
 
     setStatus("hint");
-    setHint(honeyProduct.confirmationNote);
+    setHint(product.confirmationNote);
   }
 
   const fieldClass =
@@ -173,7 +176,7 @@ export function OrderModal({
           <div className="rounded-md border border-border bg-[#fcfaf7] px-4 py-3 text-sm">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-medium text-foreground">{honeyProduct.name}</p>
+                <p className="font-medium text-foreground">{product.name}</p>
                 <p className="mt-0.5 text-muted">
                   {variant.weightLabel} · Qty {quantity}
                 </p>
@@ -182,7 +185,7 @@ export function OrderModal({
                 {formatInr(lineTotalInr(variant.priceInr, quantity))}
               </p>
             </div>
-            {honeyProduct.isDemoPricing ? (
+            {product.isDemoPricing ? (
               <p className="mt-2 text-xs text-muted">
                 Demo pricing — final amount confirmed on WhatsApp.
               </p>
@@ -304,7 +307,7 @@ export function OrderModal({
           </label>
 
           <p className="text-xs leading-relaxed text-muted">
-            {honeyProduct.deliveryNote}
+            {product.deliveryNote}
           </p>
 
           <Button
@@ -322,7 +325,7 @@ export function OrderModal({
             </p>
           ) : (
             <p className="text-xs leading-relaxed text-muted">
-              {honeyProduct.confirmationNote}
+              {product.confirmationNote}
             </p>
           )}
         </form>

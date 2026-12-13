@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Business } from "@/lib/data/businesses";
+import { DryFruitsProducts } from "@/components/dry-fruits/DryFruitsProducts";
 import { VehicleBooking } from "@/components/holidays/VehicleBooking";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -31,14 +32,26 @@ export function BusinessShowcase({ business }: BusinessShowcaseProps) {
             <div className="mt-8 flex flex-wrap gap-3">
               {business.slug === "holidays" ? (
                 <Button href="#vehicle-booking">Book a Vehicle</Button>
+              ) : business.slug === "dry-fruits" ? (
+                <Button href="#products">View Products</Button>
               ) : (
                 <Button href={business.ctaHref}>{business.ctaLabel}</Button>
               )}
               <Button
-                href={business.slug === "holidays" ? business.ctaHref : "/businesses"}
+                href={
+                  business.slug === "holidays"
+                    ? business.ctaHref
+                    : business.slug === "dry-fruits"
+                      ? "/dry-fruits"
+                      : "/businesses"
+                }
                 variant="secondary"
               >
-                {business.slug === "holidays" ? "Travel Enquiry" : "All Businesses"}
+                {business.slug === "holidays"
+                  ? "Travel Enquiry"
+                  : business.slug === "dry-fruits"
+                    ? "Open Shop Page"
+                    : "All Businesses"}
               </Button>
             </div>
             <p className="mt-6 text-sm text-muted">
@@ -153,6 +166,7 @@ export function BusinessShowcase({ business }: BusinessShowcaseProps) {
       </section>
 
       {business.slug === "holidays" ? <VehicleBooking /> : null}
+      {business.slug === "dry-fruits" ? <DryFruitsProducts /> : null}
 
       <section className="bg-dark py-16 lg:py-20">
         <Container className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">

@@ -32,63 +32,116 @@ export type HoneyProduct = {
   confirmationNote: string;
 };
 
-export const honeyProduct: HoneyProduct = {
-  id: "honey-001",
-  name: "Koofiya Honey",
-  slug: "honey",
-  tagline: "Nature's Golden Goodness.",
-  description:
-    "Pure, carefully packed honey from Koofiya Dry Fruits. Choose your pack size and order directly on WhatsApp.",
-  longDescription:
-    "Our honey is presented for everyday use — select a pack size, set your quantity, and share delivery details. Orders are reviewed and confirmed by the Koofiya team on WhatsApp before packing and dispatch.",
-  images: [
-    {
-      src: "/images/honey-card-v4.jpg",
-      alt: "Natural honey jar with wooden dipper",
-    },
-    {
-      src: "/images/honey-jar-clean-bg.jpg",
-      alt: "Koofiya branded honey jar on cream background",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=1400&q=80",
-      alt: "Glass jar of honey with honeycomb",
-    },
-  ],
-  available: true,
-  availabilityLabel: "In stock · India delivery via WhatsApp confirmation",
-  currency: "INR",
-  market: "India",
-  isDemoPricing: true,
-  variants: [
-    {
-      id: "honey-250g",
-      label: "Honey",
-      weightLabel: "250 g",
-      priceInr: 249,
-      available: true,
-    },
-    {
-      id: "honey-500g",
-      label: "Honey",
-      weightLabel: "500 g",
-      priceInr: 449,
-      available: true,
-    },
-    {
-      id: "honey-1kg",
-      label: "Honey",
-      weightLabel: "1 kg",
-      priceInr: 799,
-      available: true,
-    },
-  ],
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919497273333",
-  deliveryNote:
-    "Delivery across India is arranged after WhatsApp confirmation. Charges (if any) are shared by the team before dispatch.",
-  confirmationNote:
-    "Opening WhatsApp does not confirm an order. Your order is confirmed only after the Koofiya team responds.",
-};
+export const honeyProducts: HoneyProduct[] = [
+  {
+    id: "honey-001",
+    name: "Pure Honey",
+    slug: "honey",
+    tagline: "Nature's Golden Goodness.",
+    description:
+      "Pure, carefully packed raw honey from Koofiya Dry Fruits. Choose your pack size and order directly on WhatsApp.",
+    longDescription:
+      "Our pure honey is presented for everyday use — select a pack size, set your quantity, and share delivery details. Orders are reviewed and confirmed by the Koofiya team on WhatsApp before packing and dispatch.",
+    images: [
+      {
+        src: "/images/honey-card-v4.jpg",
+        alt: "Pure golden honey jar with wooden dipper",
+      },
+      {
+        src: "/images/honey-jar-clean-bg.jpg",
+        alt: "Koofiya branded honey jar on cream background",
+      },
+    ],
+    available: true,
+    availabilityLabel: "In stock · India delivery via WhatsApp confirmation",
+    currency: "INR",
+    market: "India",
+    isDemoPricing: true,
+    variants: [
+      {
+        id: "honey-250g",
+        label: "Pure Honey",
+        weightLabel: "250 g",
+        priceInr: 249,
+        available: true,
+      },
+      {
+        id: "honey-500g",
+        label: "Pure Honey",
+        weightLabel: "500 g",
+        priceInr: 449,
+        available: true,
+      },
+      {
+        id: "honey-1kg",
+        label: "Pure Honey",
+        weightLabel: "1 kg",
+        priceInr: 799,
+        available: true,
+      },
+    ],
+    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919497273333",
+    deliveryNote:
+      "Delivery across India is arranged after WhatsApp confirmation. Charges (if any) are shared by the team before dispatch.",
+    confirmationNote:
+      "Opening WhatsApp does not confirm an order. Your order is confirmed only after the Koofiya team responds.",
+  },
+  {
+    id: "mixed-fruit-honey-002",
+    name: "Mixed Fruit Honey",
+    slug: "mixed-fruit-honey",
+    tagline: "Wholesome Dry Fruits in Golden Honey.",
+    description:
+      "Rich raw honey generously infused with selected dry fruits and nuts — crafted for natural taste and everyday nutrition.",
+    longDescription:
+      "Our Mixed Fruit Honey blends carefully chosen almonds, cashews, pistachios, walnuts, raisins and dried fruits in pure golden honey. Select your pack size and quantity, then confirm your order directly on WhatsApp.",
+    images: [
+      {
+        src: "/images/businesses/dry-fruits-clean.jpg",
+        alt: "Mixed Fruit Honey jar packed with dry fruits and golden raw honey",
+      },
+      {
+        src: "/images/mixed-fruit-honey-jar.jpg",
+        alt: "Koofiya Mixed Fruit Honey studio glass jar on cream background",
+      },
+    ],
+    available: true,
+    availabilityLabel: "In stock · India delivery via WhatsApp confirmation",
+    currency: "INR",
+    market: "India",
+    isDemoPricing: true,
+    variants: [
+      {
+        id: "mixed-honey-250g",
+        label: "Mixed Fruit Honey",
+        weightLabel: "250 g",
+        priceInr: 349,
+        available: true,
+      },
+      {
+        id: "mixed-honey-500g",
+        label: "Mixed Fruit Honey",
+        weightLabel: "500 g",
+        priceInr: 649,
+        available: true,
+      },
+      {
+        id: "mixed-honey-1kg",
+        label: "Mixed Fruit Honey",
+        weightLabel: "1 kg",
+        priceInr: 1199,
+        available: true,
+      },
+    ],
+    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919497273333",
+    deliveryNote:
+      "Delivery across India is arranged after WhatsApp confirmation. Charges (if any) are shared by the team before dispatch.",
+    confirmationNote:
+      "Opening WhatsApp does not confirm an order. Your order is confirmed only after the Koofiya team responds.",
+  },
+];
+
+export const honeyProduct: HoneyProduct = honeyProducts[0];
 
 export function formatInr(amount: number | null): string {
   if (amount === null) return "Price on request";

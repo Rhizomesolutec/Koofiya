@@ -27,6 +27,12 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
   const email = siteConfig.contact.email;
   const phone = siteConfig.contact.phone;
   const address = siteConfig.contact.address;
+  const socialEntries = (
+    Object.entries(siteConfig.social) as [
+      keyof typeof siteConfig.social,
+      string,
+    ][]
+  ).filter(([, url]) => Boolean(url));
 
   return (
     <section className="py-12 sm:py-16 lg:py-24">
@@ -77,7 +83,29 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
                 <dt className="text-xs uppercase tracking-[0.14em] text-accent">
                   Address
                 </dt>
-                <dd className="mt-1 text-sm text-foreground">{address}</dd>
+                <dd className="mt-1 whitespace-pre-line text-sm leading-relaxed text-foreground">
+                  {address}
+                </dd>
+              </div>
+            ) : null}
+            {socialEntries.length > 0 ? (
+              <div>
+                <dt className="text-xs uppercase tracking-[0.14em] text-accent">
+                  Connect
+                </dt>
+                <dd className="mt-2 flex flex-wrap gap-2">
+                  {socialEntries.map(([key, url]) => (
+                    <a
+                      key={key}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center border border-border bg-white px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent/60 hover:bg-background-soft"
+                    >
+                      {siteConfig.socialLabels[key]}
+                    </a>
+                  ))}
+                </dd>
               </div>
             ) : null}
           </dl>
