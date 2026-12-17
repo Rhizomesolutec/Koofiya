@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { SocialBadge } from "@/components/ui/SocialIcons";
 import { siteConfig } from "@/lib/data/site";
 
 export const metadata: Metadata = {
@@ -93,16 +94,17 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
                 <dt className="text-xs uppercase tracking-[0.14em] text-accent">
                   Connect
                 </dt>
-                <dd className="mt-2 flex flex-wrap gap-2">
+                <dd className="mt-2.5 flex flex-wrap gap-2.5">
                   {socialEntries.map(([key, url]) => (
                     <a
                       key={key}
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center border border-border bg-white px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent/60 hover:bg-background-soft"
+                      className="inline-flex items-center gap-2 rounded-full border border-border bg-white py-1.5 pr-3.5 pl-1.5 text-xs font-medium text-foreground transition-all hover:border-foreground/30 hover:bg-background-soft"
                     >
-                      {siteConfig.socialLabels[key]}
+                      <SocialBadge network={key} size="sm" />
+                      <span>{siteConfig.socialLabels[key]}</span>
                     </a>
                   ))}
                 </dd>

@@ -3,6 +3,7 @@ import { Logo } from "@/components/brand/Logo";
 import { businesses } from "@/lib/data/businesses";
 import { siteConfig } from "@/lib/data/site";
 import { Container } from "@/components/ui/Container";
+import { SocialBadge } from "@/components/ui/SocialIcons";
 import { CopyrightYear } from "@/components/layout/CopyrightYear";
 
 function displayContact(
@@ -15,67 +16,6 @@ function displayContact(
     return { text: value, href: `tel:${value.replace(/\s/g, "")}` };
   }
   return { text: value };
-}
-
-function SocialIcon({
-  network,
-}: {
-  network: keyof typeof siteConfig.social;
-}) {
-  switch (network) {
-    case "instagram":
-      return (
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-        </svg>
-      );
-    case "facebook":
-      return (
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-        </svg>
-      );
-    case "whatsappChannel":
-      return (
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-        </svg>
-      );
-    default:
-      return null;
-  }
 }
 
 export function Footer() {
@@ -195,7 +135,7 @@ export function Footer() {
               </ul>
 
               {socialEntries.length > 0 ? (
-                <ul className="mt-5 flex flex-wrap items-center gap-2.5">
+                <ul className="mt-5 flex flex-wrap items-center gap-3">
                   {socialEntries.map(([key, url]) => (
                     <li key={key}>
                       <a
@@ -204,9 +144,9 @@ export function Footer() {
                         rel="noopener noreferrer"
                         aria-label={siteConfig.socialLabels[key]}
                         title={siteConfig.socialLabels[key]}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-white text-muted transition-colors hover:border-accent hover:text-accent"
+                        className="inline-flex rounded-full transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
-                        <SocialIcon network={key} />
+                        <SocialBadge network={key} size="md" />
                       </a>
                     </li>
                   ))}
